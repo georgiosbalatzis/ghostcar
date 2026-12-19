@@ -1,0 +1,767 @@
+/* Stage */
+.stage {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+.stage-panel {
+  background: var(--surface);
+  border-top: 2px solid var(--text);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut-sm)), calc(100% - var(--cut-sm)) 100%, 0 100%);
+}
+.stage__legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  font-size: 11px;
+}
+.stage__legend .swatch {
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+  border-radius: 0;
+}
+.stage__caption {
+  position: absolute;
+  right: calc(var(--space-4) + var(--cut-sm));
+  bottom: var(--space-3);
+  max-width: 60%;
+  font-size: var(--text-small);
+  text-align: right;
+  color: var(--text-2);
+  pointer-events: none;
+}
+.stage__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-4) var(--space-2);
+}
+.stage__body {
+  position: relative;
+  flex: 1;
+  min-height: 320px;
+}
+.stage__canvas {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.stage__canvas--2d {
+  display: grid;
+  place-items: center;
+  padding: var(--space-5) calc(var(--gutter) + 24px) var(--space-6);
+  container-type: size;
+  touch-action: pan-y;
+}
+.stage__canvas--3d {
+  cursor: grab;
+  /* One finger scrolls the page; two fingers move the camera (one finger too in full screen). */
+  touch-action: pan-y;
+}
+:fullscreen .stage__canvas--3d {
+  touch-action: none;
+}
+.scene-hint {
+  position: absolute;
+  left: 50%;
+  bottom: var(--space-4);
+  transform: translateX(-50%);
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  background: var(--text);
+  color: var(--page);
+  font-size: var(--text-small);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+/* 3D overlays */
+.scene-labels {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+/* The chips are the 2D map's own .car / .car__label, placed each frame by the render loop. */
+.scene-label {
+  top: 0;
+  left: 0;
+  transform: translate3d(-9999px, 0, 0);
+}
+.scene-label__leader {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 16px;
+  height: 1px;
+  background: var(--ink);
+}
+.car--flip .scene-label__leader {
+  left: auto;
+  right: 0;
+}
+.scene-label__arrow {
+  display: none;
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: rotate(var(--angle, 0deg));
+}
+.scene-label__arrow::after {
+  content: "";
+  position: absolute;
+  left: -4px;
+  top: -5px;
+  border-left: 8px solid var(--ink);
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+}
+.scene-label--edge .scene-label__leader {
+  display: none;
+}
+.scene-label--edge .scene-label__arrow {
+  display: block;
+}
+.scene-sector {
+  position: absolute;
+  top: 0;
+  left: 0;
+  margin: 0 0 0 -22px;
+  padding: 1px 5px;
+  border: 1px solid var(--rule-strong);
+  background: color-mix(in oklab, var(--surface) 88%, transparent);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  color: var(--text-2);
+  opacity: 0;
+}
+.scene-loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  color: var(--text-2);
+  font-size: var(--text-small);
+  letter-spacing: 0.08em;
+  pointer-events: none;
+}
+.scene-hud {
+  position: absolute;
+  left: var(--space-3);
+  bottom: var(--space-3);
+  display: grid;
+  gap: 4px;
+  max-width: calc(100% - 2 * var(--space-3));
+  padding: var(--space-2) var(--space-3);
+  border-left: 3px solid var(--ink);
+  background: color-mix(in oklab, var(--surface) 88%, transparent);
+  font-size: var(--text-small);
+  pointer-events: none;
+}
+.scene-hud__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-3);
+}
+.scene-hud__who {
+  font-family: var(--font-brand);
+  font-size: 18px;
+  letter-spacing: 0.03em;
+}
+.scene-hud__name {
+  flex: 1 1 auto;
+  color: var(--text-2);
+}
+.scene-hud__speed {
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1;
+}
+.scene-hud__speed small {
+  margin-left: 3px;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--text-2);
+}
+.scene-hud__gear {
+  font-size: 20px;
+  font-weight: 600;
+}
+.scene-hud__drs {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+.scene-hud__drs.is-on {
+  color: var(--text);
+  font-weight: 700;
+}
+.scene-hud__bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+.scene-hud__bar-name {
+  margin-right: 4px;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+.scene-hud__bar i {
+  width: 5px;
+  height: 12px;
+  background: var(--rule);
+}
+.scene-hud__bar i.is-on {
+  background: var(--ink);
+}
+.scene-hud__gap {
+  color: var(--text-2);
+}
+.scene-hud__gap .num {
+  color: var(--text);
+  font-weight: 600;
+}
+.scene-minimap {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 180px;
+  height: 128px;
+  padding: 10px;
+  container-type: size;
+  border: 1px solid var(--rule);
+  background: color-mix(in oklab, var(--surface) 88%, transparent);
+  pointer-events: none;
+}
+.scene-minimap .car__label {
+  display: none;
+}
+.scene-minimap .car__dot {
+  left: -4px;
+  top: -4px;
+  width: 8px;
+  height: 8px;
+  box-shadow: 0 0 0 1.5px var(--surface);
+}
+.scene-minimap .track-map__edge {
+  stroke-width: 9px;
+}
+.scene-minimap .track-map__road {
+  stroke-width: 5px;
+}
+
+/* A phone's stage is short: the readout keeps the numbers and gives up the rest, so the car stays in view. */
+@media (max-width: 767px) {
+  .scene-hud {
+    left: var(--space-2);
+    bottom: var(--space-2);
+    padding: var(--space-1) var(--space-2);
+  }
+  .scene-hud__name,
+  .scene-hud__drs,
+  .scene-hud__bar,
+  .scene-hud__gap span:first-child {
+    display: none;
+  }
+  .scene-hud__speed {
+    font-size: 22px;
+  }
+}
+
+.scene-legend {
+  position: absolute;
+  right: var(--space-3);
+  bottom: var(--space-3);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  background: color-mix(in oklab, var(--surface) 88%, transparent);
+  font-size: var(--text-small);
+  color: var(--text-2);
+  pointer-events: none;
+}
+.scene-legend__ramp {
+  width: 96px;
+  height: 8px;
+}
+.scene-legend__swatch {
+  width: 10px;
+  height: 10px;
+}
+.scene-caption {
+  position: absolute;
+  left: var(--space-3);
+  top: var(--space-3);
+  margin: 0;
+  font-size: var(--text-small);
+  color: var(--text-2);
+  pointer-events: none;
+}
+
+/* Full screen: the stage takes what the transport leaves. */
+#replay-player:fullscreen {
+  display: flex;
+  flex-direction: column;
+  background: var(--page);
+}
+#replay-player:fullscreen .stage {
+  flex: 1;
+  min-height: 0;
+}
+#replay-player:fullscreen .stage-panel .stage__body {
+  flex: 1;
+  height: auto;
+  min-height: 0;
+}
+.stage__canvas--3d:active {
+  cursor: grabbing;
+}
+.stage__tools {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  flex: none;
+}
+@media (min-width: 768px) and (max-width: 1099px), (min-width: 768px) and (any-pointer: coarse) {
+  /* 36px icon boxes gain 4px on each side; reserve space between their hit areas. */
+  .stage__tools {
+    gap: var(--space-2);
+  }
+}
+
+/* Legend */
+.legend {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-6);
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.legend__delta {
+  display: grid;
+  gap: 2px;
+}
+.legend__caption {
+  font-size: var(--text-small);
+  color: var(--text-2);
+}
+.legend__caption b {
+  font-weight: 600;
+  color: var(--text);
+}
+.legend__value {
+  font-size: var(--text-delta);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+.legend__value small {
+  font-size: var(--text-lead);
+  font-weight: 500;
+  color: var(--text-2);
+}
+.legend__drivers {
+  border-collapse: collapse;
+  font-size: var(--text-control);
+}
+.legend__drivers th,
+.legend__drivers td {
+  padding: 2px var(--space-4) 2px 0;
+  text-align: left;
+  font-weight: 400;
+  white-space: nowrap;
+}
+.legend__drivers th {
+  font-weight: 600;
+}
+.legend__drivers td:last-child {
+  padding-right: 0;
+}
+.legend__lap,
+.legend__gap {
+  color: var(--text-2);
+}
+.legend__lap {
+  color: var(--muted);
+}
+
+.swatch {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: var(--space-2);
+  border-radius: var(--radius-1);
+  background: var(--ink);
+  vertical-align: 1px;
+}
+
+/* 2D track map */
+.track-map-frame {
+  position: relative;
+  width: min(100cqw, 100cqh * var(--ratio));
+  aspect-ratio: var(--ratio);
+}
+.track-map {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.track-map__edge {
+  fill: none;
+  stroke: var(--rule);
+  stroke-width: 20px;
+  stroke-linejoin: round;
+}
+.track-map__road {
+  fill: none;
+  stroke: var(--surface-2);
+  stroke-width: 14px;
+  stroke-linejoin: round;
+}
+.track-map__dominance {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
+.track-map__start {
+  fill: none;
+  stroke: var(--signal);
+  stroke-width: 3px;
+}
+
+.car {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+.car__dot {
+  position: absolute;
+  left: -7px;
+  top: -7px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--ink);
+  box-shadow: 0 0 0 2px var(--surface);
+}
+.car__label {
+  position: absolute;
+  left: 16px;
+  top: calc(-11px + var(--stack, 0) * 24px);
+  padding: 2px 7px 1px 6px;
+  border-left: 3px solid var(--ink);
+  background: var(--text);
+  color: var(--page);
+  font-family: var(--font-brand);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+.car--flip .car__label {
+  left: auto;
+  right: 16px;
+}
+
+/* Transport */
+.transport {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--rule);
+  background: var(--page);
+}
+.transport__play {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  flex: none;
+  border: 0;
+  border-radius: 0;
+  background: var(--text);
+  color: var(--page);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) ease;
+}
+.transport__play:hover {
+  background: color-mix(in oklab, var(--text) 84%, var(--page));
+}
+.transport__track {
+  position: relative;
+  flex: 1;
+  min-width: 80px;
+  padding-top: 16px;
+}
+.transport__sector {
+  position: absolute;
+  top: 0;
+  height: 30px;
+  padding-left: 5px;
+  border-left: 1px solid var(--rule-strong);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  line-height: 1;
+  color: var(--text-2);
+  pointer-events: none;
+}
+.transport__loop {
+  min-height: 40px;
+}
+.transport__loop[aria-pressed="true"] {
+  border-color: var(--text);
+  box-shadow: inset 0 -2px 0 var(--signal);
+}
+.transport__time {
+  flex: none;
+  font-size: var(--text-control);
+  white-space: nowrap;
+}
+.transport__time b {
+  font-weight: 600;
+}
+.transport__time span {
+  color: var(--text-2);
+}
+.transport--compact .transport__time span {
+  display: none;
+}
+.transport__secondary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  flex: none;
+}
+.transport__speed {
+  width: 76px;
+  min-height: var(--control-height);
+  margin-left: var(--space-1);
+}
+
+.timeline {
+  --track-fill: var(--signal);
+  display: block;
+  width: 100%;
+  height: 28px;
+  background: transparent;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.timeline::-webkit-slider-runnable-track {
+  height: 3px;
+  background: linear-gradient(to right, var(--track-fill) calc(var(--p) * 100%), var(--surface-3) 0);
+}
+.timeline::-webkit-slider-thumb {
+  width: 4px;
+  height: 18px;
+  margin-top: -7.5px;
+  border: 0;
+  border-radius: 0;
+  background: var(--text);
+  box-shadow: none;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.timeline::-moz-range-track {
+  height: 3px;
+  background: var(--surface-3);
+}
+.timeline::-moz-range-progress {
+  height: 3px;
+  background: var(--track-fill);
+}
+.timeline::-moz-range-thumb {
+  width: 4px;
+  height: 18px;
+  border: 0;
+  border-radius: 0;
+  background: var(--text);
+}
+
+@media (max-width: 1099px), (any-pointer: coarse) {
+  /* Keep the track/thumb centre and transport height; grow the transparent input box only. */
+  .timeline {
+    height: var(--touch-target);
+    padding-top: 16px;
+    margin-top: -16px;
+  }
+  .transport__speed {
+    min-height: var(--touch-target);
+    margin-block: -4px;
+  }
+}
+
+/* Embed */
+.embed {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+}
+.embed .stage__body {
+  flex: 1;
+  height: auto;
+  min-height: 160px;
+}
+.embed__bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--rule);
+}
+.embed__bar .transport {
+  flex: 1 1 280px;
+  padding-inline: var(--gutter);
+  border: 0;
+}
+.embed__footer {
+  flex-shrink: 0;
+  margin-inline: var(--gutter);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--rule);
+  font-size: var(--text-small);
+  color: var(--text-2);
+}
+.embed__source {
+  margin: 0;
+}
+.embed__open {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--touch-target);
+  font-size: var(--text-small);
+  color: var(--text-2);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.embed__open:hover,
+.embed__open:focus-visible {
+  color: var(--text);
+}
+.embed__brand {
+  font-family: var(--font-brand);
+  font-size: var(--text-lead);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--text);
+}
+.embed--empty {
+  display: grid;
+  place-items: center;
+  padding: var(--space-5);
+  font-size: var(--text-control);
+  color: var(--text-2);
+  text-align: center;
+}
+.embed__error {
+  max-width: 48ch;
+  color: var(--negative);
+}
+
+/* Responsive */
+@media (min-width: 1100px) {
+  .stage-panel .stage__body {
+    flex: none;
+    height: clamp(420px, 58vh, 620px);
+  }
+}
+@media (max-width: 1099px) {
+  /* The loop toggle is an icon below desktop, so the scrubber keeps its width. */
+  .transport__loop-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .stage__body {
+    flex: none;
+    height: clamp(240px, 46vw, 56dvh);
+    min-height: 0;
+  }
+}
+@media (max-width: 767px) {
+  .stage__legend-long,
+  .stage__caption {
+    display: none;
+  }
+  .stage__head {
+    padding-top: var(--space-3);
+  }
+  .legend {
+    gap: var(--space-5);
+    row-gap: var(--space-2);
+  }
+  .legend__value {
+    font-size: var(--text-display);
+  }
+  .legend__drivers {
+    font-size: var(--text-small);
+  }
+  .legend__drivers th,
+  .legend__drivers td {
+    padding-right: var(--space-3);
+  }
+  .stage__canvas--2d {
+    padding: var(--space-3) calc(var(--gutter) + 16px) var(--space-4);
+  }
+  .stage__body {
+    height: clamp(200px, 62vw, 46dvh);
+  }
+  .transport {
+    flex-wrap: wrap;
+    row-gap: 0;
+    padding-top: var(--space-1);
+  }
+  .transport .transport__track {
+    order: -1;
+    flex-basis: 100%;
+  }
+  .transport .timeline {
+    height: var(--touch-target);
+    padding-top: 12px;
+    margin-top: -12px;
+  }
+  .transport__speed {
+    margin-block: 0;
+  }
+  .transport__loop {
+    width: var(--touch-target);
+    min-height: var(--touch-target);
+    padding: 0;
+  }
+  .transport__secondary {
+    margin-left: auto;
+  }
+  .transport__secondary .icon-btn {
+    width: var(--touch-target);
+    height: var(--touch-target);
+  }
+  .transport--compact .transport__track {
+    order: 0;
+    flex-basis: auto;
+  }
+  .embed__bar .transport {
+    flex-wrap: nowrap;
+  }
+}

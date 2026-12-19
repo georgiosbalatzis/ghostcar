@@ -1,0 +1,141 @@
+/* Shared UI tokens follow f1StoriesPage/styles/editorial.css. See docs/design-tokens.md. */
+
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg-base: #f2eee4;
+  --bg-surface: #e9e3d6;
+  --bg-surface-alt: #dfd9ca;
+  --text-primary: #20251f;
+  --text-secondary: #5b6256;
+  --border: #c8c8b9;
+  --accent: #a82e1c;
+  --signal: #ed4c32;
+  --signal-ink: #17191b;
+  --viz-text-secondary: #555c50;
+  --viz-muted: #585e53;
+  --viz-rule-strong: #8c897b;
+  --viz-surface-raised: #d4cdbc;
+  --negative: #a82e1c;
+  --scrim: rgb(32 37 31 / 0.36);
+  --shadow-float: 0 18px 48px rgb(32 37 31 / 0.16), 0 2px 6px rgb(32 37 31 / 0.1);
+  --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%235b6256' stroke-width='1.5'%3E%3Cpath d='M3 4.5l3 3 3-3'/%3E%3C/svg%3E");
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-base: #1b1a19;
+  --bg-surface: #242321;
+  --bg-surface-alt: #2e2c29;
+  --text-primary: #eee8db;
+  --text-secondary: #b6bbac;
+  --border: #4b5146;
+  --accent: #ff775f;
+  --signal: #ed4c32;
+  --signal-ink: #17191b;
+  --viz-text-secondary: #b6bbac;
+  --viz-muted: #9a9e91;
+  --viz-rule-strong: #6d6861;
+  --viz-surface-raised: #3a3834;
+  --negative: #ff9a89;
+  --scrim: rgb(10 9 8 / 0.62);
+  --shadow-float: 0 18px 48px rgb(0 0 0 / 0.5), 0 2px 6px rgb(0 0 0 / 0.4);
+  --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%23b6bbac' stroke-width='1.5'%3E%3Cpath d='M3 4.5l3 3 3-3'/%3E%3C/svg%3E");
+}
+
+:root {
+  --page: var(--bg-base);
+  --surface: var(--bg-surface);
+  --surface-2: var(--bg-surface-alt);
+  --surface-3: var(--bg-surface-alt);
+  --text: var(--text-primary);
+  --text-2: var(--text-secondary);
+  --muted: var(--text-secondary);
+  --rule: var(--border);
+  --rule-strong: var(--text-secondary);
+  --accent-text: var(--accent);
+  --paper: #e9e3d6;
+  --colophon-ink: #20251f;
+  --text-inverse-secondary: #c0bfb2;
+  --border-inverse: rgb(233 227 214 / 18%);
+
+  /* The fallback face is metric-matched to Plex (base.css), so Greek headlines don't re-wrap when Plex arrives. */
+  --font-ui: "IBM Plex Sans", "IBM Plex Sans Fallback", system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Barlow Condensed has no Greek glyphs: Latin display text only (wordmark, slogans, acronyms, numerals). */
+  --font-brand: "Barlow Condensed", "IBM Plex Sans", sans-serif;
+
+  --text-small: 12px;
+  --text-control: 13px;
+  --text-body: 14px;
+  --text-lead: 16px;
+  --text-title: 20px;
+  --text-display: 24px;
+  --text-delta: 32px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  --radius-1: 2px;
+  --radius-2: 4px;
+
+  --cut-sm: 24px;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-editorial: cubic-bezier(0.22, 0.68, 0, 1.02);
+  --dur-fast: 140ms;
+  --dur-base: 220ms;
+
+  --control-height: 36px;
+  --touch-target: 44px;
+  --gutter: var(--space-5);
+  /* Page margin for the site shell (masthead, hero, band, colophon): 48px at desktop, as on f1stories.gr. */
+  --edge: clamp(16px, 3.4vw, 48px);
+}
+
+@media (max-width: 767px) {
+  :root {
+    --gutter: var(--space-4);
+    --control-height: 44px;
+  }
+}
+
+/* Team colours arrive as --c. Paper darkens --ink for at least 3:1 contrast on fills, strokes and rules.
+ * Use --text for acronyms.
+ */
+[style*="--c"] {
+  --ink: var(--c);
+}
+:root[data-theme="light"] [style*="--c"] {
+  --ink: color-mix(in oklab, var(--c) 64%, #000);
+}
+
+:is(
+  .legend,
+  .stage__canvas,
+  .stage__caption,
+  .transport__sector,
+  .transport__time,
+  .timeline,
+  .brief__drivers,
+  .brief__sectors,
+  .brief__caption,
+  .diverging,
+  .data-table,
+  .trace,
+  .traces__axis,
+  .lap-row__gap,
+  .lap-row__state,
+  .saved__delta,
+  .season__delta
+) {
+  --text-2: var(--viz-text-secondary);
+  --muted: var(--viz-muted);
+  --rule-strong: var(--viz-rule-strong);
+  --surface-3: var(--viz-surface-raised);
+}

@@ -1,0 +1,31 @@
+# Dependencies and Vite output
+node_modules/
+/dist/
+/dist-legacy/
+
+# Local editor settings
+.idea/
+*.local
+
+# OS metadata
+.DS_Store
+._*
+Thumbs.db
+desktop.ini
+
+# Test output
+/coverage/
+/playwright-report/
+/test-results/
+
+# Reproducible article exports (keep scripts, reports and captured inputs)
+/docs/analysis/russell-baku-2026/analysis.json
+/docs/analysis/russell-baku-2026/diagnostics.json
+/docs/analysis/russell-baku-2026/segments.csv
+/docs/analysis/russell-baku-2026/straight-telemetry.csv
+/docs/analysis/russell-baku-2026/figures/
+
+# Local npm logs and model optimizer temporary output
+npm-debug.log*
+/public/f1car.glb.tmp
+

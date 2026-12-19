@@ -1,0 +1,726 @@
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+/* Keyboard users can skip the site nav; the link shows only when focused. */
+.skip-link {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 60;
+  padding: var(--space-2) var(--space-4);
+  background: var(--text);
+  color: var(--page);
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+.skip-link:focus {
+  transform: none;
+}
+main:focus {
+  outline: none;
+}
+
+/* Masthead */
+.masthead {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  height: 76px;
+  padding: 0 var(--edge);
+  border-bottom: 1px solid var(--rule);
+  background: color-mix(in oklab, var(--page) 55%, var(--surface));
+}
+.masthead__brand {
+  display: flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  gap: 12px;
+  flex: 0 1 182px;
+  min-width: 0;
+  color: var(--text);
+  font-family: var(--font-brand);
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.masthead__brand img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 36px;
+}
+.brand-dark,
+:root[data-theme="dark"] .brand-light {
+  display: none;
+}
+:root[data-theme="dark"] .brand-dark {
+  display: block;
+}
+.colophon__brand img {
+  width: auto;
+  height: 30px;
+}
+.masthead__nav {
+  display: flex;
+  gap: 22px;
+  min-width: 0;
+}
+.masthead__link {
+  padding: 6px 0;
+  border-bottom: 2px solid transparent;
+  font-size: 14.5px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.masthead__link:hover {
+  border-bottom-color: var(--rule-strong);
+}
+.masthead__link[aria-current="page"] {
+  border-bottom-color: var(--signal);
+  font-weight: 500;
+}
+.masthead__end {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-4);
+  margin-left: auto;
+}
+.masthead__countdown {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-left: 18px;
+  border-left: 1px solid var(--rule);
+  font-size: 12.5px;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.masthead__race {
+  display: block;
+  color: var(--text-2);
+}
+.masthead__countdown b {
+  display: block;
+  font-weight: 600;
+}
+.masthead__theme {
+  color: var(--text);
+}
+.masthead__burger {
+  display: none;
+  place-content: center;
+  gap: 5px;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-1);
+  background: none;
+  cursor: pointer;
+}
+.masthead__burger span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: var(--text);
+}
+.masthead__menu {
+  inset: 64px var(--edge) auto;
+  width: auto;
+  margin: 0;
+  padding: var(--space-1) 0;
+  border: 1px solid var(--rule);
+  background: var(--page);
+  color: var(--text);
+  box-shadow: var(--shadow-float);
+}
+.masthead__menu:popover-open {
+  display: grid;
+}
+.masthead__menu-link {
+  display: flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  padding: 0 var(--space-4);
+  border-left: 3px solid transparent;
+  font-size: 15px;
+  text-decoration: none;
+}
+.masthead__menu-link + .masthead__menu-link {
+  border-top: 1px solid var(--rule);
+}
+.masthead__menu-link[aria-current="page"] {
+  border-left-color: var(--signal);
+  font-weight: 600;
+}
+
+@media (max-width: 991px) {
+  .masthead__nav {
+    display: none;
+  }
+  .masthead__burger {
+    display: grid;
+  }
+}
+@media (max-width: 767px) {
+  .masthead {
+    height: 64px;
+  }
+  .masthead__brand {
+    flex-basis: 152px;
+    font-size: 25px;
+  }
+  .masthead__brand img {
+    max-height: 30px;
+  }
+  .masthead__countdown {
+    display: none;
+  }
+  .masthead__theme {
+    width: var(--touch-target);
+    height: var(--touch-target);
+  }
+}
+
+/* Page opening */
+.hero {
+  padding: 26px var(--edge) 34px;
+}
+.hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 400px);
+  gap: var(--space-7);
+  align-items: end;
+  padding-top: 30px;
+}
+/* Reserve 0.4px to complement the crumb's 12px text at 1.2 line height.
+ * This gives a 16px total shift and keeps the page below aligned to whole pixels for rasterisation.
+ */
+.race-desk-nav {
+  display: flex;
+  gap: var(--space-5);
+  margin: -14px 0 0.4px;
+}
+.race-desk-nav a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  color: var(--text-2);
+  font: 700 15px/1 var(--font-brand);
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.race-desk-nav a:hover,
+.race-desk-nav a[aria-current="page"] {
+  color: var(--text);
+}
+.race-desk-nav a[aria-current="page"]::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: var(--signal);
+}
+/* Four products must fit 320px without wrapping or clipping. */
+@media (max-width: 400px) {
+  .race-desk-nav {
+    gap: 8px;
+    justify-content: space-between;
+  }
+  .race-desk-nav a {
+    letter-spacing: 0.03em;
+  }
+}
+.hero h1 {
+  font-size: clamp(72px, 10.4vw, 150px);
+}
+/* Use a whole-pixel line height to keep the page below aligned to whole pixels. */
+.hero__descriptor {
+  display: block;
+  margin-top: 14px;
+  color: var(--text-2);
+  font: 600 var(--text-small) / 16px var(--font-ui);
+  letter-spacing: 0.14em;
+}
+.hero__sub {
+  margin-top: 18px;
+  font-size: clamp(18px, 2.1vw, 30px);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+.hero__aside {
+  min-width: 0;
+  padding-left: 28px;
+  border-left: 1px solid var(--rule);
+}
+.hero__lede {
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+.hero__note {
+  margin-top: var(--space-3);
+  color: var(--text-2);
+}
+.hero__drivers {
+  margin-bottom: var(--space-5);
+  list-style: none;
+}
+.hero__drivers .ruled-row {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-block: var(--space-2);
+}
+.hero__lap {
+  color: var(--text-2);
+}
+.hero__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+.hero__tools {
+  display: none;
+}
+.hero__edit {
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: 46px;
+  padding: 0 var(--space-4) 0 var(--space-5);
+}
+/* Keep the ring inside the compact edit button, clear of the adjacent share action. */
+.hero__edit:focus-visible {
+  outline-color: var(--page);
+  outline-offset: -3px;
+}
+.hero__edit .icon:first-child {
+  display: none;
+}
+
+@media (max-width: 1099px) {
+  .hero__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 320px);
+    gap: var(--space-5);
+  }
+}
+@media (max-width: 767px) {
+  .hero {
+    padding-block: 18px 24px;
+  }
+  .hero__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+    padding-top: 22px;
+  }
+  .hero .crumb {
+    flex-wrap: wrap;
+    row-gap: 10px;
+  }
+  .race-desk-nav {
+    flex: 1 0 100%;
+    margin: 0;
+    border-top: 1px solid var(--rule);
+  }
+  .hero__aside {
+    padding: var(--space-4) 0 0;
+    border-top: 1px solid var(--rule);
+    border-left: 0;
+  }
+  /* On phones, keep the opening to one line so the replay and its controls appear on the first screen.
+   * The stage legend carries drivers and laps, and the icon actions keep 44px targets.
+   */
+  .hero--loaded {
+    padding-block: var(--space-3);
+  }
+  .hero--loaded .crumb,
+  .hero--loaded .hero__descriptor,
+  .hero--loaded .hero__drivers {
+    display: none;
+  }
+  .hero--loaded .hero__grid {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--space-3);
+    padding-top: 0;
+  }
+  .hero--loaded h1 {
+    font-size: clamp(28px, 9vw, 40px);
+  }
+  .hero--loaded .hero__sub {
+    margin-top: var(--space-1);
+    font-size: var(--text-small);
+    color: var(--text-2);
+  }
+  .hero--loaded .hero__aside {
+    padding: 0;
+    border: 0;
+  }
+  .hero--loaded .hero__edit {
+    width: var(--touch-target);
+    min-height: var(--touch-target);
+    padding: 0;
+    justify-content: center;
+  }
+  .hero--loaded .hero__edit .icon:first-child {
+    display: block;
+  }
+  .hero--loaded .hero__edit .icon:last-child {
+    display: none;
+  }
+  .hero--loaded .hero__tools {
+    display: block;
+  }
+  .hero--loaded .hero__tools .tab-actions {
+    padding: 0;
+  }
+  .hero__action-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* Signal band */
+.signal-band {
+  position: relative;
+}
+.signal-band__status {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+/* Always mounted so screen readers announce loads; out of the flow while empty. */
+.signal-band__status:empty {
+  position: absolute;
+}
+.signal-band__context {
+  font-weight: 400;
+}
+.signal-band .spinner {
+  border-color: color-mix(in srgb, var(--signal-ink) 35%, transparent);
+  border-top-color: var(--signal-ink);
+}
+.signal-band__cancel,
+.signal-band__cancel:hover:not(:disabled) {
+  color: var(--signal-ink);
+  font-weight: 600;
+  text-decoration-color: currentColor;
+}
+.signal-band__progress {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--signal-ink);
+  transform: scaleX(var(--p));
+  transform-origin: left center;
+  transition: transform var(--dur-base) ease;
+}
+@media (max-width: 767px) {
+  .signal-band {
+    font-size: var(--text-small);
+  }
+  .signal-band .band__minor,
+  .signal-band .band__sep {
+    display: none;
+  }
+  .signal-band .band__slogan {
+    font-size: 18px;
+  }
+}
+@media (max-width: 479px) {
+  .signal-band__slogan-end {
+    display: none;
+  }
+}
+
+/* Colophon */
+.colophon {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-4) var(--space-7);
+  padding: 30px var(--edge);
+  background: var(--colophon-ink);
+  color: var(--paper);
+  font-size: var(--text-control);
+}
+.colophon__identity,
+.colophon__index,
+.colophon__social,
+.colophon__legal {
+  grid-column: 1 / -1;
+}
+.colophon__copyright {
+  grid-column: 1;
+}
+.colophon__identity {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2) var(--space-5);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--border-inverse);
+}
+.colophon__brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  color: inherit;
+  font-family: var(--font-brand);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.sponsors {
+  margin-top: auto;
+  padding: 36px max(var(--edge), 22px) 56px;
+  border-top: 1px solid var(--rule);
+}
+.sponsors__layout {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 0 28.8px;
+  align-items: center;
+}
+.sponsors__title {
+  grid-column: span 2;
+  margin: 0;
+  color: var(--text-2);
+  font: 600 12px/1.4 var(--font-ui);
+  letter-spacing: 0.12em;
+}
+.sponsors__logos {
+  display: grid;
+  grid-column: span 10;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0;
+  margin: 0;
+  padding: 10px 16px;
+  list-style: none;
+}
+.sponsors__logos li {
+  min-width: 0;
+}
+.sponsors__logo {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 6px 0;
+  color: inherit;
+  text-decoration: none;
+}
+.sponsors__logo img {
+  display: block;
+  width: 100%;
+  max-width: 160px;
+  max-height: 76px;
+  aspect-ratio: 2 / 1;
+  filter: grayscale(1) contrast(1.05);
+  mix-blend-mode: multiply;
+  opacity: 0.68;
+  object-fit: contain;
+  transition:
+    filter 350ms cubic-bezier(0.22, 0.68, 0, 1.02),
+    opacity 350ms cubic-bezier(0.22, 0.68, 0, 1.02);
+}
+.sponsors__logo span {
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: 0.12em;
+  text-align: center;
+}
+.sponsors__logo:hover img,
+.sponsors__logo:focus-visible img {
+  filter: none;
+  opacity: 1;
+}
+@media (max-width: 1199px) {
+  .sponsors__layout {
+    row-gap: 20px;
+  }
+  .sponsors__title,
+  .sponsors__logos {
+    grid-column: 1 / -1;
+  }
+  .sponsors__logos {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 767px) {
+  .sponsors {
+    padding-block: 36px 56px;
+  }
+  .sponsors__layout {
+    column-gap: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sponsors__logo img {
+    transition: none;
+  }
+}
+
+.colophon__identity p {
+  margin: 0;
+  color: var(--text-inverse-secondary);
+}
+.colophon__index,
+.colophon__social,
+.colophon__legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-5);
+}
+.colophon__index a,
+.colophon__social a,
+.colophon__legal a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  color: inherit;
+  text-decoration: none;
+}
+.colophon__index a {
+  font-size: var(--text-small);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.colophon__copyright {
+  margin: 0;
+  color: var(--text-inverse-secondary);
+  font-size: var(--text-small);
+}
+.colophon__legal {
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border-inverse);
+  color: var(--text-inverse-secondary);
+  font-size: var(--text-small);
+}
+.colophon__social {
+  grid-column: 2;
+  justify-content: flex-end;
+  gap: var(--space-1);
+}
+.colophon__social a {
+  padding-inline: var(--space-2);
+  color: var(--text-inverse-secondary);
+  font-size: var(--text-small);
+}
+.colophon a:hover,
+.colophon a:focus-visible {
+  color: var(--paper);
+}
+@media (max-width: 767px) {
+  .colophon {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+  }
+  .colophon__identity,
+  .colophon__index,
+  .colophon__copyright,
+  .colophon__social,
+  .colophon__legal {
+    grid-column: 1;
+  }
+  .colophon__social {
+    justify-content: flex-start;
+  }
+}
+
+/* Builder */
+.builder-page__main {
+  display: grid;
+  gap: var(--space-7);
+  padding: var(--space-7) var(--edge) var(--space-8);
+}
+.builder-more {
+  display: grid;
+  gap: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--rule);
+}
+.builder-more__presets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2) var(--space-5);
+}
+.builder-more__presets .btn--link {
+  color: var(--text);
+  text-decoration-color: var(--text);
+}
+.builder-more__utilities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  font-size: var(--text-control);
+}
+
+@media (max-width: 1099px), (any-pointer: coarse) {
+  /* Expanded text-button targets must also stay apart when utilities wrap on a phone. */
+  .builder-more {
+    gap: 28px;
+  }
+  .builder-more__utilities {
+    row-gap: 26px;
+  }
+}
+
+/* Loaded workspace */
+.workspace__main {
+  padding: 0 var(--edge) var(--space-8);
+}
+@media (max-width: 1099px) and (min-height: 640px) {
+  /* Phones and tablets: the replay stays in view while the numbers and charts scroll beneath it. */
+  .workspace__player {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    background: var(--page);
+  }
+}
+
+/* Surface-aware focus; the footer is fixed ink in both editions. */
+:root[data-theme="light"] .masthead :focus-visible {
+  outline-color: var(--colophon-ink);
+}
+:root[data-theme="light"] .colophon :focus-visible {
+  outline-color: var(--paper);
+}
+.race-desk-nav a:focus-visible {
+  outline-offset: 2px;
+}
+.masthead__menu-link:focus-visible {
+  outline-offset: -4px;
+}
+
+/* Use signal ink for action contrast against the red band. */
+.signal-band :focus-visible {
+  outline-color: var(--signal-ink);
+}

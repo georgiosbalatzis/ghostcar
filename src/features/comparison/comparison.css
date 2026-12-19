@@ -1,0 +1,169 @@
+/* Use the builder's container width so the page and edit sheet respond to their available space. */
+.builder {
+  display: grid;
+  gap: var(--space-6);
+  container-type: inline-size;
+}
+.builder--sheet {
+  gap: var(--space-5);
+}
+.builder--sheet .slot {
+  gap: var(--space-3);
+}
+.builder__group {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+  border: 0;
+}
+.builder__event {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-5) var(--space-6);
+}
+.builder__drivers {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 300px);
+  gap: var(--space-6);
+  align-items: end;
+}
+.builder__slots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-6);
+}
+.slot {
+  display: grid;
+  gap: var(--space-5);
+  min-width: 0;
+  padding-top: 14px;
+  border-top: 4px solid var(--ink, var(--rule-strong));
+}
+.slot__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 24px;
+}
+/* The remove button overhangs the 24px head so a removable column lines up with its neighbours. */
+.slot__head .icon-btn {
+  width: 32px;
+  height: 32px;
+  margin: -4px -6px -4px 0;
+}
+.builder__actions {
+  display: grid;
+  gap: var(--space-3);
+}
+.builder__add {
+  justify-self: start;
+  color: var(--accent-text);
+  text-decoration-color: currentColor;
+}
+.builder__add:hover:not(:disabled) {
+  color: var(--accent-text);
+}
+.builder__submit {
+  justify-content: space-between;
+  min-height: 56px;
+  padding: 0 var(--space-5);
+  font-size: var(--text-lead);
+}
+.builder__submit:disabled {
+  border-color: var(--rule);
+  background: var(--surface-2);
+  color: var(--muted);
+  opacity: 1;
+}
+.builder__note {
+  font-size: var(--text-small);
+  color: var(--text-2);
+}
+.builder__hint {
+  max-width: 62ch;
+  font-size: var(--text-small);
+  color: var(--text-2);
+}
+
+@container (max-width: 899px) {
+  .builder__drivers {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .builder__actions {
+    max-width: 360px;
+  }
+}
+@container (max-width: 560px) {
+  .builder__event {
+    grid-template-columns: minmax(88px, 7rem) minmax(0, 1fr);
+    gap: var(--space-5) var(--space-4);
+  }
+  .builder__event .field:nth-child(3) {
+    grid-column: 1 / -1;
+  }
+  .builder__slots {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .builder .field--underline .select {
+    font-size: var(--text-lead);
+  }
+  .builder__actions {
+    max-width: none;
+  }
+}
+
+/* Featured-comparisons dialog */
+.preset-list {
+  list-style: none;
+}
+.preset {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: var(--space-4);
+  row-gap: 6px;
+  width: 100%;
+  padding: 14px 0;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+.preset__title {
+  font-size: var(--text-lead);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.preset__meta {
+  grid-row: 2;
+  font-size: 11px;
+  color: var(--text-2);
+}
+.preset__drivers {
+  color: var(--text);
+}
+.preset__arrow {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  align-self: center;
+  color: var(--muted);
+  transition:
+    transform var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) ease;
+}
+.preset:hover .preset__arrow,
+.preset:focus-visible .preset__arrow {
+  color: var(--text);
+  transform: translateX(3px);
+}
+.featured-search {
+  margin-bottom: var(--space-2);
+}
+.preset-year__title {
+  margin-top: var(--space-6);
+}
+.empty-note {
+  padding: var(--space-3) 0;
+  font-size: var(--text-control);
+  color: var(--text-2);
+}
